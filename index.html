@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stone & Flame | Authentic Wood-Fired Restaurant</title>
+    
+    <!-- ========================================== -->
+    <!-- CSS STYLES (The "CSS" part of your request)-->
+    <!-- ========================================== -->
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary: #d35400; /* Terracotta / Fire Orange */
+            --secondary: #2c3e50; /* Dark Charcoal */
+            --accent: #f39c12; /* Warm Gold */
+            --bg-light: #fdfbf7; /* Cream / Stone */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .cart-btn {
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .cart-btn:hover { transform: scale(1.05); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        radial-gradient(circle at center, #8e44ad 0%, #2c3e50 100%); /* Fallback if image fails */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* --- Menu Section --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 3rem 0 2rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-img {
+            height: 180px;
+            background: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+        }
+
+        /* --- About Section --- */
+        .about {
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .about h2 { color: var(--accent); }
+        .about p { max-width: 800px; margin: 1.5rem auto; font-size: 1.1rem; line-height: 1.8; }
+
+        /* --- Footer --- */
+        footer {
+            background: #1a252f;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* ========================================== */
+        /* CHATBOT STYLES                             */
+        /* ========================================== */
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .chat-toggle:hover { transform: scale(1.1); }
+
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .bot-msg {
+            background: #e0e0e0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .user-msg {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input-area input {
+            flex-grow: 1;
+            border: none;
+            padding: 1rem;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { gap: 1rem; font-size: 0.9rem; }
+            .chat-window { width: 90%; right: 5%; bottom: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- HTML STRUCTURE (The "HTML" part)           -->
+    <!-- ========================================== -->
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">🔥 Stone & Flame</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li class="cart-btn" onclick="viewCart()">🛒 Cart (<span id="cart-count">0</span>)</li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Authentic Stone Oven Cuisine</h1>
+        <p>Experience the ancient art of wood-fired cooking. Crispy crusts, smoky flavors, and unforgettable tastes.</p>
+        <a href="#menu" class="btn">Explore Our Menu</a>
+    </section>
+
+    <!-- Dynamic Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Our Stone-Fired Menu</h2>
+        <div class="menu-container">
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title" style="color: var(--accent);">The Heart of Stone & Flame</h2>
+        <p>At Stone & Flame, we believe in the magic of fire and stone. Our custom-built, wood-fired stone oven reaches temperatures of over 800°F, baking our pizzas to perfection in just 90 seconds. We source local, organic ingredients and use a 48-hour slow-fermentation process for our dough to ensure every bite is a masterpiece.</p>
+        <p>Come gather around the warmth of the hearth and taste the tradition.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Stone & Flame Restaurant. All rights reserved. | 123 Heritage Lane, Cityville | (555) 123-4567</p>
+    </footer>
+
+    <!-- Chatbot UI -->
+    <div class="chat-toggle" id="chat-toggle" onclick="toggleChat()">💬</div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>🔥 Restaurant Assistant</span>
+            <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot-msg">Hello! Welcome to Stone & Flame. How can I help you today? (Try asking about our hours, menu, or booking!)</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT (The "Java/JS" part)            -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. DYNAMIC MENU DATA & RENDERING ---
+        const menuData = [
+            { id: 1, name: "Margherita Classica", category: "Pizza", price: 14.99, desc: "San Marzano tomatoes, fresh mozzarella, basil, and extra virgin olive oil.", icon: "🍕" },
+            { id: 2, name: "Diavola Piccante", category: "Pizza", price: 16.99, desc: "Spicy salami, mozzarella, chili flakes, and a drizzle of hot honey.", icon: "🍕" },
+            { id: 3, name: "Rustic Rosemary Focaccia", category: "Bread", price: 6.99, desc: "Slow-fermented dough, sea salt, fresh rosemary, and cold-pressed olive oil.", icon: "🥖" },
+            { id: 4, name: "Wood-Fired Prime Ribeye", category: "Roast", price: 28.99, desc: "12oz prime ribeye, herb butter, charred broccolini, and roasted root veg.", icon: "🥩" },
+            { id: 5, name: "Mediterranean Stone Salad", category: "Salad", price: 11.99, desc: "Mixed greens, roasted peppers, kalamata olives, feta, and lemon vinaigrette.", icon: "🥗" },
+            { id: 6, name: "Tiramisu al Forno", category: "Dessert", price: 8.99, desc: "Warm, stone-baked tiramisu with espresso soak and mascarpone cream.", icon: "🍰" }
+        ];
+
+        let cart = [];
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = ''; // Clear existing
+            
+            menuData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.innerHTML = `
+                    <div class="card-img">${item.icon}</div>
+                    <div class="card-body">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        <div class="card-footer">
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                            <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addToCart(id) {
+            const item = menuData.find(i => i.id === id);
+            cart.push(item);
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            // Visual feedback
+            alert(`Added "${item.name}" to your cart!`);
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert("Your cart is empty. Add some delicious stone-fired food!");
+                return;
+            }
+            let total = 0;
+            let receipt = "🛒 YOUR ORDER:\n\n";
+            cart.forEach(item => {
+                receipt += `${item.name} - $${item.price.toFixed(2)}\n`;
+                total += item.price;
+            });
+            receipt += `\n-------------------\nTotal: $${total.toFixed(2)}\n\nProceed to checkout?`;
+            
+            if (confirm(receipt)) {
+                alert("Thank you! Your order is being prepared in our stone oven. 🔥");
+                cart = [];
+                document.getElementById('cart-count').innerText = 0;
+            }
+        }
+
+        // --- 2. CHATBOT LOGIC ---
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            if (chatWindow.style.display === 'flex') {
+                chatWindow.style.display = 'none';
+            } else {
+                chatWindow.style.display = 'flex';
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (text === '') return;
+
+            // Add user message to UI
+            appendMessage('user', text);
+            input.value = '';
+
+            // Simulate bot typing delay
+            setTimeout(() => {
+                const reply = getBotReply(text);
+                appendMessage('bot', reply);
+            }, 800);
+        }
+
+        function appendMessage(sender, text) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender === 'user' ? 'user-msg' : 'bot-msg'}`;
+            msgDiv.innerText = text;
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight; // Auto-scroll to bottom
+        }
+
+        function getBotReply(text) {
+            const lowerText = text.toLowerCase();
+
+            // Keyword matching for FAQ
+            if (lowerText.includes('hour') || lowerText.includes('open') || lowerText.includes('time') || lowerText.includes('close')) {
+                return "We are open Tuesday through Sunday, from 11:00 AM to 11:00 PM. We are closed on Mondays for oven maintenance!";
+            } 
+            else if (lowerText.includes('menu') || lowerText.includes('food') || lowerText.includes('eat') || lowerText.includes('pizza')) {
+                return "We specialize in authentic stone-oven pizzas, rustic breads, and premium wood-fired roasts. You can scroll up to our menu section to see our full offerings!";
+            } 
+            else if (lowerText.includes('book') || lowerText.includes('table') || lowerText.includes('reserve') || lowerText.includes('seat')) {
+                return "We'd love to host you! To reserve a table, please call us directly at (555) 123-4567, or visit us in person.";
+            } 
+            else if (lowerText.includes('location') || lowerText.includes('where') || lowerText.includes('address') || lowerText.includes('find')) {
+                return "We are located at 123 Heritage Lane, right in the heart of the city. Follow the smell of woodfire! 🔥";
+            } 
+            else if (lowerText.includes('vegan') || lowerText.includes('vegetarian') || lowerText.includes('dairy') || lowerText.includes('allergy')) {
+                return "Yes! We offer a delicious vegan stone-baked pizza with cashew mozzarella, and our salads can be made vegan. Just let your server know about any allergies.";
+            } 
+            else if (lowerText.includes('hello') || lowerText.includes('hi') || lowerText.includes('hey')) {
+                return "Hello! Welcome to Stone & Flame. How can I assist you today?";
+            } 
+            else if (lowerText.includes('thank')) {
+                return "You're very welcome! Enjoy your meal. 🔥";
+            } 
+            else {
+                return "I'm not quite sure about that. For specific inquiries, please call us at (555) 123-4567 or ask me about our hours, menu, or reservations!";
+            }
+        }
+
+        // --- 3. INITIALIZATION ---
+        // Render the menu when the page loads
+        document.addEventListener('DOMContentLoaded', renderMenu);
+
+    </script>
+</body>
+</html>
